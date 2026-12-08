@@ -21,6 +21,9 @@ ENTRY = (
     "429: back off, never silent-drop."
 )
 
+# Gate: the competition accepts 1-600 chars; refuse to emit an out-of-gate entry.
+assert 1 <= len(ENTRY) <= 600, f"entry {len(ENTRY)} chars is outside the 1-600 gate"
+
 
 def main() -> None:
     out_dir = "/output"
